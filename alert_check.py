@@ -1,16 +1,25 @@
 import json
+import os
 import urllib.request
 from datetime import datetime
 from system_monitor import get_cpu_temp, get_ram_usage, get_nvme_usage
 
-# Thresholds (Set low temporarily if you want to test an alert!)
 MAX_TEMP_C = 75.0
 MAX_RAM_PCT = 90.0
 MAX_DISK_PCT = 85.0
 
-# Optional: Paste a Discord Channel Webhook URL inside the quotes to get phone notifications
-WEBHOOK_URL = ""
-ALERT_LOG = "/home/gorzilla1998/pironman5-homelab/alerts.log"
+BASE_DIR = "/home/gorzilla1998/pironman5-homelab"
+ALERT_LOG = os.path.join(BASE_DIR, "alerts.log")
+ENV_FILE = os.path.join(BASE_DIR, ".env")
+
+def load_webhook_url():
+    if os.path.isfile(ENV_FILE):
+        with open(ENV_FILE, "r") as f:
+            for line in f:
+                line = line.strip()
+                if line.startswith("DISCORD_WEBHOOK_URL="):
+                    return line.split("=", 1)[1].strip().strip('"').strip("'")
+    return ""
 
 def send_alert(message):
     timestamp = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
@@ -20,10 +29,11 @@ def send_alert(message):
     with open(ALERT_LOG, "a") as f:
         f.write(entry)
 
-    if WEBHOOK_URL:
+    webhook_url = load_webhook_url()
+    if webhook_url:
         data = json.dumps({"content": f"🚨 **Pironman 5 Alert:** {message}"}).encode("utf-8")
         req = urllib.request.Request(
-            WEBHOOK_URL,
+            webhook_url,
             data=data,
             headers={"Content-Type": "application/json", "User-Agent": "PironmanMonitor/1.0"}
         )
@@ -46,3 +56,4 @@ if __name__ == "__main__":
         send_alert(" | ".join(warnings))
     else:
         print(f"OK: Temp {c}°C | RAM {ram_pct}% | Disk {disk_pct}%")
+

@@ -17,3 +17,4 @@
 - Installed **Docker** and **Docker Compose** on Raspberry Pi OS
 - Deployed **Uptime Kuma** via `docker-compose.yml` (`Port 3001`) to actively monitor the local telemetry dashboard
 - Built `alert_check.py` using Python's built-in `urllib` to evaluate thermal, RAM, and NVMe thresholds and trigger webhook/log alerts
+- Added environment-variable secret management (`.env` excluded via `.gitignore`) to send live Discord webhook notifications on threshold breaches
