@@ -12,3 +12,8 @@
 - Built `dashboard.py` using Flask to serve a live hardware dashboard over local HTTP (`Port 5000`)
 - Upgraded from Flask's dev server to **Gunicorn** (production WSGI server)
 - Configured a persistent Linux `systemd` service (`pironman-dashboard.service`) so the dashboard runs 24/7 and auto-starts on boot
+
+## Day 4: Docker Containerization, Uptime Monitoring & Automated Alerts
+- Installed **Docker** and **Docker Compose** on Raspberry Pi OS
+- Deployed **Uptime Kuma** via `docker-compose.yml` (`Port 3001`) to actively monitor the local telemetry dashboard
+- Built `alert_check.py` using Python's built-in `urllib` to evaluate thermal, RAM, and NVMe thresholds and trigger webhook/log alerts

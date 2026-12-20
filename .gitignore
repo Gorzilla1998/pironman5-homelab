@@ -1,2 +1,3 @@
 __pycache__/
 health_log.csv
+alerts.log
