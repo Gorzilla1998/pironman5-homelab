@@ -3,6 +3,7 @@ import os
 import sys
 import urllib.request
 from datetime import datetime
+from database import get_24h_stats
 from system_monitor import get_cpu_temp, get_ram_usage, get_nvme_usage
 
 MAX_TEMP_C = 75.0
@@ -49,14 +50,16 @@ if __name__ == "__main__":
     disk_used, disk_total, disk_pct = get_nvme_usage()
 
     if "--summary" in sys.argv:
+        stats = get_24h_stats()
         summary = (
             f"✅ **Pironman 5 Daily Health Summary**\n"
-            f"• **CPU Temp:** {c}°C ({f}°F)\n"
-            f"• **RAM Usage:** {ram_used} / {ram_total} GB ({ram_pct}%)\n"
+            f"• **Current CPU Temp:** {c}°C ({f}°F)\n"
+            f"• **24h Temp (Avg / Peak):** {stats['avg_temp_c']}°C / {stats['max_temp_c']}°C ({stats['sample_count']} samples)\n"
+            f"• **RAM Usage:** {ram_used} / {ram_total} GB ({ram_pct}% | 24h Peak: {stats['max_ram_pct']}%)\n"
             f"• **NVMe Storage:** {disk_used} / {disk_total} GB ({disk_pct}%)"
         )
         post_to_discord(summary)
-        print("Sent daily summary to Discord.")
+        print("Sent SQL-aggregated daily summary to Discord.")
     else:
         warnings = []
         if c > MAX_TEMP_C:
@@ -70,5 +73,3 @@ if __name__ == "__main__":
             send_alert(" | ".join(warnings))
         else:
             print(f"OK: Temp {c}°C | RAM {ram_pct}% | Disk {disk_pct}%")
-
-

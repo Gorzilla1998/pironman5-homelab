@@ -19,3 +19,9 @@
 - Built `alert_check.py` using Python's built-in `urllib` to evaluate thermal, RAM, and NVMe thresholds and trigger webhook/log alerts
 - Added environment-variable secret management (`.env` excluded via `.gitignore`) to send live Discord webhook notifications on threshold breaches and service outages
 - Added CLI flag support (`--summary` via `sys.argv`) and a daily 8:00 AM `cron` job to post automated daily health reports to Discord
+
+## Day 5: SQLite Relational Database & JSON REST API
+- Built `database.py` using Python's `sqlite3` with a timestamp-indexed `metrics` table (`telemetry.db` excluded via `.gitignore`)
+- Migrated `system_monitor.py` and `dashboard.py` from flat CSV files to structured SQL `INSERT` and `SELECT` queries
+- Exposed `/api/metrics` and `/api/history` JSON REST API endpoints via Flask `jsonify`
+- Upgraded `alert_check.py --summary` with SQL aggregations (`AVG`, `MAX`, `COUNT`) to report 24-hour thermal and memory trends to Discord
