@@ -3,3 +3,4 @@ health_log.csv
 alerts.log
 .env
 telemetry.db
+backups/

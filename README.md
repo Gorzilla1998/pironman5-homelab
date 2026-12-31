@@ -25,3 +25,8 @@
 - Migrated `system_monitor.py` and `dashboard.py` from flat CSV files to structured SQL `INSERT` and `SELECT` queries
 - Exposed `/api/metrics` and `/api/history` JSON REST API endpoints via Flask `jsonify`
 - Upgraded `alert_check.py --summary` with SQL aggregations (`AVG`, `MAX`, `COUNT`) to report 24-hour thermal and memory trends to Discord
+
+## Day 6: Interactive Frontend Charts & Automated Database Maintenance
+- Upgraded `dashboard.py` with **Chart.js** and asynchronous JavaScript `fetch()` polling to render interactive CPU thermal and RAM trend graphs with selectable time windows
+- Built `db_maintenance.py` using SQLite's online `.backup()` API, rolling backup rotation, 30-day data retention pruning, and `VACUUM` optimization
+- Scheduled weekly automated database maintenance via Linux `cron` (`0 3 * * 0`)
