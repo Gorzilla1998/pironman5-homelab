@@ -3,10 +3,14 @@ from datetime import datetime
 from database import insert_metric
 
 def get_cpu_temp():
-    with open("/sys/class/thermal/thermal_zone0/temp", "r") as f:
-        temp_c = int(f.read().strip()) / 1000.0
+    try:
+        with open("/sys/class/thermal/thermal_zone0/temp", "r") as f:
+            temp_c = int(f.read().strip()) / 1000.0
+    except FileNotFoundError:
+        temp_c = 0.0
     temp_f = (temp_c * 9 / 5) + 32
     return round(temp_c, 1), round(temp_f, 1)
+
 
 def get_ram_usage():
     mem = {}
