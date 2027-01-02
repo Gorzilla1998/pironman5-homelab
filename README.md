@@ -32,3 +32,7 @@
 - Upgraded `dashboard.py` with **Chart.js** and asynchronous JavaScript `fetch()` polling to render interactive CPU thermal and RAM trend graphs with selectable time windows
 - Built `db_maintenance.py` using SQLite's online `.backup()` API, rolling backup rotation, 30-day data retention pruning, and `VACUUM` optimization
 - Scheduled weekly automated database maintenance via Linux `cron` (`0 3 * * 0`)
+
+## Day 7: Automated Unit Testing & GitHub Actions CI/CD
+- Built `test_homelab.py` using Python's `unittest` framework and Flask's `test_client()` to validate SQLite schema creation, SQL aggregations, and `/api/metrics` + `/api/history` JSON endpoints
+- Configured a **GitHub Actions CI pipeline** (`.github/workflows/ci.yml`) to automatically execute tests on Ubuntu Linux runners on every push to `main`
