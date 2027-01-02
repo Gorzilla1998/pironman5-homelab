@@ -1,5 +1,7 @@
 # pironman5-homelab
 
+![Homelab CI](https://github.com/Gorzilla1998/pironman5-homelab/actions/workflows/ci.yml/badge.svg)
+
 ## Day 1: Headless SSH & GitHub Connected
 
 ## Day 2: VS Code Remote-SSH & Python Hardware Monitor
